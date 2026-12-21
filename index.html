@@ -41,5 +41,15 @@
       allow="fullscreen; camera; microphone; display-capture; geolocation;">
     </iframe>
   </div>
+  <script>
+    // Teruskan parameter alamat (mis. ?ttd=TOKEN) ke iframe GAS,
+    // supaya link tanda tangan membuka form tanda tangan.
+    (function () {
+      var q = window.location.search;
+      if (!q) return;
+      var f = document.getElementById('app');
+      if (f) f.src = f.src.split('?')[0] + q;
+    })();
+  </script>
 </body>
 </html>
